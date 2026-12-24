@@ -97,7 +97,6 @@ cat >"${ROOT_DIR}/Formula/forgecue-cli.rb" <<EOF
 class ForgecueCli < Formula
   desc "Cross-platform Git forge notification CLI powered by ForgeCue Core"
   homepage "https://github.com/${REPO}"
-  version "${VERSION}"
   license "MIT"
 
   livecheck do
@@ -107,18 +106,18 @@ class ForgecueCli < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/${REPO}/releases/download/v#{version}/forgecue-v#{version}-aarch64-apple-darwin.tar.gz"
+      url "https://github.com/${REPO}/releases/download/v${VERSION}/forgecue-v${VERSION}-aarch64-apple-darwin.tar.gz"
       sha256 "${CLI_MAC_ARM_SHA}"
     end
     on_intel do
-      url "https://github.com/${REPO}/releases/download/v#{version}/forgecue-v#{version}-x86_64-apple-darwin.tar.gz"
+      url "https://github.com/${REPO}/releases/download/v${VERSION}/forgecue-v${VERSION}-x86_64-apple-darwin.tar.gz"
       sha256 "${CLI_MAC_X64_SHA}"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/${REPO}/releases/download/v#{version}/forgecue-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
+      url "https://github.com/${REPO}/releases/download/v${VERSION}/forgecue-v${VERSION}-x86_64-unknown-linux-gnu.tar.gz"
       sha256 "${CLI_LINUX_X64_SHA}"
     end
   end
