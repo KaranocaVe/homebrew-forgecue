@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-shopt -s inherit_errexit
 
 # Synchronizes Casks/forgecue.rb and Formula/forgecue-cli.rb from an upstream
 # KaranocaVe/forgecue GitHub Release's SHA256SUMS.txt.
 #
 # Usage:
 #   ./scripts/update-forgecue.sh            # uses latest published release
-#   ./scripts/update-forgecue.sh v0.3.0     # uses explicit tag
+#   ./scripts/update-forgecue.sh v0.3.1     # uses explicit tag
 
 REPO="KaranocaVe/forgecue"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -38,6 +37,7 @@ curl -fsSL "${SUMS_URL}" -o "${TMP_SUMS}"
 extract_sha()
 {
   local asset="$1"
+  local var_name="$2"
   local sha
   sha="$(awk -v target="${asset}" '$2 == target || $2 == "*" target { print $1; exit }' "${TMP_SUMS}")"
   if [[ ! "${sha}" =~ ^[0-9a-f]{64}$ ]]
@@ -45,13 +45,18 @@ extract_sha()
     echo "Failed to find valid SHA-256 for asset '${asset}' in SHA256SUMS.txt" >&2
     exit 1
   fi
-  printf '%s' "${sha}"
+  printf -v "${var_name}" '%s' "${sha}"
 }
 
-DMG_SHA="$(extract_sha "ForgeCue-${VERSION}-macos.dmg")"
-CLI_MAC_ARM_SHA="$(extract_sha "forgecue-${TAG}-aarch64-apple-darwin.tar.gz")"
-CLI_MAC_X64_SHA="$(extract_sha "forgecue-${TAG}-x86_64-apple-darwin.tar.gz")"
-CLI_LINUX_X64_SHA="$(extract_sha "forgecue-${TAG}-x86_64-unknown-linux-gnu.tar.gz")"
+DMG_SHA=""
+CLI_MAC_ARM_SHA=""
+CLI_MAC_X64_SHA=""
+CLI_LINUX_X64_SHA=""
+
+extract_sha "ForgeCue-${VERSION}-macos.dmg" DMG_SHA
+extract_sha "forgecue-${TAG}-aarch64-apple-darwin.tar.gz" CLI_MAC_ARM_SHA
+extract_sha "forgecue-${TAG}-x86_64-apple-darwin.tar.gz" CLI_MAC_X64_SHA
+extract_sha "forgecue-${TAG}-x86_64-unknown-linux-gnu.tar.gz" CLI_LINUX_X64_SHA
 
 mkdir -p "${ROOT_DIR}/Casks" "${ROOT_DIR}/Formula"
 
