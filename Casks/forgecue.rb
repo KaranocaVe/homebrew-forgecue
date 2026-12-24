@@ -19,8 +19,8 @@ cask "forgecue" do
   uninstall quit: "io.forgecue.app"
 
   zap trash: [
-    "~/Library/Application Support/io.forgecue.app",
     "~/Library/Application Support/forgecue",
+    "~/Library/Application Support/io.forgecue.app",
     "~/Library/Caches/io.forgecue.app",
     "~/Library/Preferences/io.forgecue.app.plist",
     "~/Library/Saved Application State/io.forgecue.app.savedState",
