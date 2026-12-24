@@ -16,7 +16,12 @@ if [[ $# -ge 1 && -n "$1" ]]
 then
   TAG="$1"
 else
-  TAG="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" |
+  CURL_AUTH=()
+  if [[ -n "${GITHUB_TOKEN:-}" ]]
+  then
+    CURL_AUTH=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
+  fi
+  TAG="$(curl -fsSL -H "Accept: application/vnd.github+json" "${CURL_AUTH[@]+"${CURL_AUTH[@]}"}"     "https://api.github.com/repos/${REPO}/releases/latest" |
     python3 -c 'import sys, json; print(json.load(sys.stdin)["tag_name"])')"
 fi
 

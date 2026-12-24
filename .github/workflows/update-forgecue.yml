@@ -41,6 +41,8 @@ jobs:
         uses: Homebrew/actions/setup-homebrew@main
 
       - name: Sync Cask and Formula from upstream release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/update-forgecue.sh "${{ inputs.tag }}"
 
       - name: Detect changes
