@@ -38,10 +38,13 @@ class ForgecueCli < Formula
     assert_match "ForgeCueConfig", shell_output("#{bin}/forgecue --config-schema")
     cmd = [
       bin/"forgecue",
-      "--data-dir", testpath/"data",
-      "--config-path", testpath/"config.json",
+      "--data-dir",
+      testpath/"data",
+      "--config-path",
+      testpath/"config.json",
       "--memory-credentials",
-      "status", "--json",
+      "status",
+      "--json",
     ]
     assert_match '"accounts"', shell_output(cmd.join(" "))
   end

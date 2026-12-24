@@ -6,6 +6,8 @@ Official Homebrew tap for **[ForgeCue](https://github.com/KaranocaVe/forgecue)**
 
 ```bash
 brew tap karanocave/forgecue
+# On Homebrew 7+, trust the third-party tap before installing:
+brew trust karanocave/forgecue
 
 # Native macOS App (Universal arm64 + x86_64, macOS 15+)
 brew install --cask forgecue
