@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+shopt -s inherit_errexit
 
 # Synchronizes Casks/forgecue.rb and Formula/forgecue-cli.rb from an upstream
 # KaranocaVe/forgecue GitHub Release's SHA256SUMS.txt.
@@ -73,14 +74,14 @@ cask "forgecue" do
 
   app "ForgeCue.app"
 
-  uninstall quit: "com.forgecue.app"
+  uninstall quit: "io.forgecue.app"
 
   zap trash: [
-    "~/Library/Application Support/com.forgecue.app",
+    "~/Library/Application Support/io.forgecue.app",
     "~/Library/Application Support/forgecue",
-    "~/Library/Caches/com.forgecue.app",
-    "~/Library/Preferences/com.forgecue.app.plist",
-    "~/Library/Saved Application State/com.forgecue.app.savedState",
+    "~/Library/Caches/io.forgecue.app",
+    "~/Library/Preferences/io.forgecue.app.plist",
+    "~/Library/Saved Application State/io.forgecue.app.savedState",
   ]
 
   caveats <<~EOS

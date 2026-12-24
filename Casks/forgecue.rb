@@ -1,6 +1,6 @@
 cask "forgecue" do
-  version "0.3.0"
-  sha256 "9f07bd7048646b5f7aacfd5b0cb5f23309b2231ae43b8b5d420e2d1c24472a79"
+  version "0.3.1"
+  sha256 "2baf9f987085ab61f759161647b51cf0c27974580737b9f2bff9432c6eb48631"
 
   url "https://github.com/KaranocaVe/forgecue/releases/download/v#{version}/ForgeCue-#{version}-macos.dmg"
   name "ForgeCue"
@@ -16,14 +16,14 @@ cask "forgecue" do
 
   app "ForgeCue.app"
 
-  uninstall quit: "com.forgecue.app"
+  uninstall quit: "io.forgecue.app"
 
   zap trash: [
-    "~/Library/Application Support/com.forgecue.app",
+    "~/Library/Application Support/io.forgecue.app",
     "~/Library/Application Support/forgecue",
-    "~/Library/Caches/com.forgecue.app",
-    "~/Library/Preferences/com.forgecue.app.plist",
-    "~/Library/Saved Application State/com.forgecue.app.savedState",
+    "~/Library/Caches/io.forgecue.app",
+    "~/Library/Preferences/io.forgecue.app.plist",
+    "~/Library/Saved Application State/io.forgecue.app.savedState",
   ]
 
   caveats <<~EOS
