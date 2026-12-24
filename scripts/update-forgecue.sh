@@ -12,15 +12,17 @@ REPO="KaranocaVe/forgecue"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-if [[ $# -ge 1 && -n "$1" ]]; then
+if [[ $# -ge 1 && -n "$1" ]]
+then
   TAG="$1"
 else
-  TAG="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" \
-    | python3 -c 'import sys, json; print(json.load(sys.stdin)["tag_name"])')"
+  TAG="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" |
+    python3 -c 'import sys, json; print(json.load(sys.stdin)["tag_name"])')"
 fi
 
 VERSION="${TAG#v}"
-if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.]+)?$ ]]; then
+if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.]+)?$ ]]
+then
   echo "Invalid release version derived from tag '${TAG}'" >&2
   exit 1
 fi
@@ -32,11 +34,13 @@ trap 'rm -f "$TMP_SUMS"' EXIT
 echo "==> Fetching ${SUMS_URL}"
 curl -fsSL "${SUMS_URL}" -o "${TMP_SUMS}"
 
-extract_sha() {
+extract_sha()
+{
   local asset="$1"
   local sha
-  sha="$(awk -v target="$asset" '$2 == target || $2 == "*" target { print $1; exit }' "${TMP_SUMS}")"
-  if [[ ! "${sha}" =~ ^[0-9a-f]{64}$ ]]; then
+  sha="$(awk -v target="${asset}" '$2 == target || $2 == "*" target { print $1; exit }' "${TMP_SUMS}")"
+  if [[ ! "${sha}" =~ ^[0-9a-f]{64}$ ]]
+  then
     echo "Failed to find valid SHA-256 for asset '${asset}' in SHA256SUMS.txt" >&2
     exit 1
   fi
@@ -50,14 +54,14 @@ CLI_LINUX_X64_SHA="$(extract_sha "forgecue-${TAG}-x86_64-unknown-linux-gnu.tar.g
 
 mkdir -p "${ROOT_DIR}/Casks" "${ROOT_DIR}/Formula"
 
-cat > "${ROOT_DIR}/Casks/forgecue.rb" <<EOF
+cat >"${ROOT_DIR}/Casks/forgecue.rb" <<EOF
 cask "forgecue" do
   version "${VERSION}"
   sha256 "${DMG_SHA}"
 
   url "https://github.com/${REPO}/releases/download/v#{version}/ForgeCue-#{version}-macos.dmg"
   name "ForgeCue"
-  desc "Cross-platform Git forge notification client with native macOS interface"
+  desc "Native Git forge notification client powered by Rust"
   homepage "https://github.com/${REPO}"
 
   livecheck do
@@ -65,7 +69,7 @@ cask "forgecue" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "ForgeCue.app"
 
@@ -89,7 +93,7 @@ cask "forgecue" do
 end
 EOF
 
-cat > "${ROOT_DIR}/Formula/forgecue-cli.rb" <<EOF
+cat >"${ROOT_DIR}/Formula/forgecue-cli.rb" <<EOF
 class ForgecueCli < Formula
   desc "Cross-platform Git forge notification CLI powered by ForgeCue Core"
   homepage "https://github.com/${REPO}"
@@ -97,7 +101,7 @@ class ForgecueCli < Formula
   license "MIT"
 
   livecheck do
-    url "https://github.com/${REPO}/releases/latest"
+    url :stable
     strategy :github_latest
   end
 
@@ -128,11 +132,14 @@ class ForgecueCli < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/forgecue --version")
     assert_match "ForgeCueConfig", shell_output("#{bin}/forgecue --config-schema")
-    status = shell_output(
-      "#{bin}/forgecue --data-dir #{testpath}/data --config-path #{testpath}/config.json " \
-      "--memory-credentials status --json",
-    )
-    assert_match '"accounts"', status
+    cmd = [
+      bin/"forgecue",
+      "--data-dir", testpath/"data",
+      "--config-path", testpath/"config.json",
+      "--memory-credentials",
+      "status", "--json",
+    ]
+    assert_match '"accounts"', shell_output(cmd.join(" "))
   end
 end
 EOF

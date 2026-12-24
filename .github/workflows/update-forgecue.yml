@@ -63,6 +63,7 @@ jobs:
       - name: Style & audit Cask and Formula
         if: steps.changes.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: |
+          brew trust karanocave/forgecue || true
           brew style karanocave/forgecue
           HOMEBREW_NO_INSTALL_FROM_API=1 brew audit --strict --cask karanocave/forgecue/forgecue
           HOMEBREW_NO_INSTALL_FROM_API=1 brew audit --strict karanocave/forgecue/forgecue-cli

@@ -4,7 +4,7 @@ cask "forgecue" do
 
   url "https://github.com/KaranocaVe/forgecue/releases/download/v#{version}/ForgeCue-#{version}-macos.dmg"
   name "ForgeCue"
-  desc "Cross-platform Git forge notification client with native macOS interface"
+  desc "Native Git forge notification client powered by Rust"
   homepage "https://github.com/KaranocaVe/forgecue"
 
   livecheck do
@@ -12,7 +12,7 @@ cask "forgecue" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "ForgeCue.app"
 

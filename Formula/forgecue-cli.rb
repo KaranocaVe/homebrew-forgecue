@@ -5,7 +5,7 @@ class ForgecueCli < Formula
   license "MIT"
 
   livecheck do
-    url "https://github.com/KaranocaVe/forgecue/releases/latest"
+    url :stable
     strategy :github_latest
   end
 
@@ -36,9 +36,13 @@ class ForgecueCli < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/forgecue --version")
     assert_match "ForgeCueConfig", shell_output("#{bin}/forgecue --config-schema")
-    status = shell_output(
-      "#{bin}/forgecue --data-dir #{testpath}/data --config-path #{testpath}/config.json "       "--memory-credentials status --json",
-    )
-    assert_match '"accounts"', status
+    cmd = [
+      bin/"forgecue",
+      "--data-dir", testpath/"data",
+      "--config-path", testpath/"config.json",
+      "--memory-credentials",
+      "status", "--json",
+    ]
+    assert_match '"accounts"', shell_output(cmd.join(" "))
   end
 end
