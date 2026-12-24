@@ -1,0 +1,86 @@
+name: Update ForgeCue Tap
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional upstream tag (e.g. v0.3.0); defaults to latest release"
+        required: false
+        default: ""
+  push:
+    branches:
+      - main
+    paths:
+      - Casks/forgecue.rb
+      - Formula/forgecue-cli.rb
+      - scripts/update-forgecue.sh
+      - .github/workflows/update-forgecue.yml
+  schedule:
+    - cron: "23 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-forgecue-tap
+  cancel-in-progress: false
+
+jobs:
+  update-and-verify:
+    runs-on: macos-26
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+          persist-credentials: true
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Sync Cask and Formula from upstream release
+        run: bash scripts/update-forgecue.sh "${{ inputs.tag }}"
+
+      - name: Detect changes
+        id: changes
+        run: |
+          if git diff --quiet -- Casks/forgecue.rb Formula/forgecue-cli.rb; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Link workspace as local Homebrew tap
+        if: steps.changes.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/karanocave/homebrew-forgecue"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+
+      - name: Style & audit Cask and Formula
+        if: steps.changes.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          brew style karanocave/forgecue
+          HOMEBREW_NO_INSTALL_FROM_API=1 brew audit --strict --cask karanocave/forgecue/forgecue
+          HOMEBREW_NO_INSTALL_FROM_API=1 brew audit --strict karanocave/forgecue/forgecue-cli
+
+      - name: Install and test Formula
+        if: steps.changes.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          HOMEBREW_NO_INSTALL_FROM_API=1 brew install --formula karanocave/forgecue/forgecue-cli
+          HOMEBREW_NO_INSTALL_FROM_API=1 brew test karanocave/forgecue/forgecue-cli
+
+      - name: Commit and push update
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          version="$(ruby -e 'puts File.read("Formula/forgecue-cli.rb")[/version \"([^\"]+)\"/, 1]')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/forgecue.rb Formula/forgecue-cli.rb
+          git commit -m "forgecue ${version}"
+          git push origin HEAD:main
