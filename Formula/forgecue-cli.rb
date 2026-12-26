@@ -10,19 +10,19 @@ class ForgecueCli < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.1/forgecue-v0.5.1-aarch64-apple-darwin.tar.gz"
-      sha256 "9ffe599fcbde96d19591c24ccadf03f47e2cc73550bebc2db786916f9ec27fbd"
+      url "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.2/forgecue-v0.5.2-aarch64-apple-darwin.tar.gz"
+      sha256 "8121e2b1c8ddd4f4d27a87b11bcbe0a99f86353aacbd4745e7e75d70f71d8778"
     end
     on_intel do
-      url "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.1/forgecue-v0.5.1-x86_64-apple-darwin.tar.gz"
-      sha256 "ae178dfdb5cb4411710d11d1125f97b1c85b137a737647ad35b92e978d4276dd"
+      url "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.2/forgecue-v0.5.2-x86_64-apple-darwin.tar.gz"
+      sha256 "01f404b9ebcb6553ba191536af3de279ef841a92b1e3f44ef0565a0b3a7b2afc"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.1/forgecue-v0.5.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "932d8f46e66c07fc1140c2f88ebafb9f095498507e8f54b9b599c6ebb73aee0c"
+      url "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.2/forgecue-v0.5.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "abbfb269cb6263e5162ad811fb3c1eabdb4f39ee785975873a895dbe848a7cae"
     end
   end
 
