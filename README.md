@@ -12,7 +12,7 @@ brew trust karanocave/forgecue
 # Native macOS App (Universal arm64 + x86_64, macOS 15+)
 brew install --cask forgecue
 
-# Standalone CLI + shell completions (macOS arm64/x86_64 & Linux x86_64)
+# Standalone CLI + shell completions (macOS & Linux arm64/x86_64)
 brew install forgecue-cli
 ```
 

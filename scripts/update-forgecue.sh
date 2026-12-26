@@ -92,6 +92,7 @@ cask "forgecue" do
   zap trash: [
     "~/Library/Application Support/forgecue",
     "~/Library/Application Support/io.forgecue.app",
+    "~/Library/Application Support/io.forgecue.ForgeCue",
     "~/Library/Caches/io.forgecue.app",
     "~/Library/Preferences/io.forgecue.app.plist",
     "~/Library/Saved Application State/io.forgecue.app.savedState",
