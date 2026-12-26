@@ -57,11 +57,13 @@ DMG_SHA=""
 CLI_MAC_ARM_SHA=""
 CLI_MAC_X64_SHA=""
 CLI_LINUX_X64_SHA=""
+CLI_LINUX_ARM_SHA=""
 
 extract_sha "ForgeCue-${VERSION}-macos.dmg" DMG_SHA
 extract_sha "forgecue-${TAG}-aarch64-apple-darwin.tar.gz" CLI_MAC_ARM_SHA
 extract_sha "forgecue-${TAG}-x86_64-apple-darwin.tar.gz" CLI_MAC_X64_SHA
 extract_sha "forgecue-${TAG}-x86_64-unknown-linux-gnu.tar.gz" CLI_LINUX_X64_SHA
+extract_sha "forgecue-${TAG}-aarch64-unknown-linux-gnu.tar.gz" CLI_LINUX_ARM_SHA
 
 mkdir -p "${ROOT_DIR}/Casks" "${ROOT_DIR}/Formula"
 
@@ -80,6 +82,7 @@ cask "forgecue" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :sequoia
 
   app "ForgeCue.app"
@@ -127,6 +130,10 @@ class ForgecueCli < Formula
   end
 
   on_linux do
+    on_arm do
+      url "https://github.com/${REPO}/releases/download/v${VERSION}/forgecue-v${VERSION}-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "${CLI_LINUX_ARM_SHA}"
+    end
     on_intel do
       url "https://github.com/${REPO}/releases/download/v${VERSION}/forgecue-v${VERSION}-x86_64-unknown-linux-gnu.tar.gz"
       sha256 "${CLI_LINUX_X64_SHA}"

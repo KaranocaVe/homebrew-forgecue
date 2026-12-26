@@ -20,6 +20,10 @@ class ForgecueCli < Formula
   end
 
   on_linux do
+    on_arm do
+      url "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.2/forgecue-v0.5.2-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "70736f5665d39087df8ea098b7d323a34579a6a201d0ac12c8b4a6ca32b58ab0"
+    end
     on_intel do
       url "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.2/forgecue-v0.5.2-x86_64-unknown-linux-gnu.tar.gz"
       sha256 "abbfb269cb6263e5162ad811fb3c1eabdb4f39ee785975873a895dbe848a7cae"
