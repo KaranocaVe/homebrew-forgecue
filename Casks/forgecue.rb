@@ -1,6 +1,6 @@
 cask "forgecue" do
-  version "0.6.1"
-  sha256 "6c77460914d80d9b66d55e18529d9d46120bd7e236bbcbea1f558bc723993b01"
+  version "0.6.2"
+  sha256 "2c77e909794ccac5b77df9e0c1b22175d34724802f5e26b4d2c0218a52bd74b7"
 
   url "https://github.com/KaranocaVe/forgecue/releases/download/v#{version}/ForgeCue-#{version}-macos.dmg"
   name "ForgeCue"
