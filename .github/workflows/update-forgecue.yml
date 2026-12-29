@@ -32,18 +32,18 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          token: ${{ github.token }}
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@main
+        uses: Homebrew/actions/setup-homebrew@90345081ed2e15d9782d3fb39f7d70ed114791ef # main
 
       - name: Sync Cask and Formula from upstream release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: bash scripts/update-forgecue.sh "${{ inputs.tag }}"
+          INPUT_TAG: ${{ inputs.tag }}
+        run: bash scripts/update-forgecue.sh "$INPUT_TAG"
 
       - name: Detect changes
         id: changes
